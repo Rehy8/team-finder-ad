@@ -63,8 +63,8 @@ class ProjectDetailView(DetailView):
     """Страница отдельного проекта."""
 
     model = Project
+    pk_url_kwarg = 'project_id'
     template_name = 'projects/project-details.html'
-    context_object_name = 'project'
 
 
 class ProjectCreateView(LoginRequiredMixin, CreateView):
@@ -84,13 +84,14 @@ class ProjectCreateView(LoginRequiredMixin, CreateView):
         project.owner = self.request.user
         project.save()
         project.participants.add(self.request.user)
-        return redirect('project_detail', pk=project.pk)
+        return redirect('project_detail', project_id=project.pk)
 
 
 class ProjectUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     """Редактирование проекта (с установкой is_edit=True)."""
 
     model = Project
+    pk_url_kwarg = 'project_id'
     form_class = ProjectForm
     template_name = 'projects/create-project.html'
 
@@ -101,9 +102,6 @@ class ProjectUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         context = super().get_context_data(**kwargs)
         context['is_edit'] = True
         return context
-
-    def get_success_url(self):
-        return reverse('project_detail', kwargs={'pk': self.object.pk})
 
 
 class ToggleFavoriteView(LoginRequiredMixin, View):
@@ -204,6 +202,7 @@ class UserDetailView(DetailView):
     """Страница профиля пользователя."""
 
     model = User
+    pk_url_kwarg = 'user_id'
     template_name = 'users/user-details.html'
 
 

@@ -3,7 +3,6 @@ from io import BytesIO
 
 from django.contrib.auth.models import (
     AbstractBaseUser,
-    BaseUserManager,
     PermissionsMixin,
 )
 from django.core.files.base import ContentFile
@@ -26,40 +25,7 @@ from .constants import (
     USER_SURNAME_MAX_LENGTH,
     AvatarColors,
 )
-
-
-class UserManager(BaseUserManager):
-    """
-    Бизнес-логика управления пользователями.
-    Адаптирована под авторизацию по email и кастомные поля имени/фамилии.
-    """
-
-    def create_user(
-        self, email, name, surname, phone, password=None, **extra_fields
-    ):
-        if not email:
-            raise ValueError('Обязательное поле: email')
-        email = self.normalize_email(email)
-        extra_fields.setdefault('is_active', True)
-        user = self.model(
-            email=email,
-            name=name,
-            surname=surname,
-            phone=phone,
-            **extra_fields,
-        )
-        user.set_password(password)
-        user.save(using=self._db)
-        return user
-
-    def create_superuser(
-        self, email, name, surname, phone, password=None, **extra_fields
-    ):
-        extra_fields.setdefault('is_staff', True)
-        extra_fields.setdefault('is_superuser', True)
-        return self.create_user(
-            email, name, surname, phone, password, **extra_fields
-        )
+from .managers import UserManager
 
 
 class Skill(models.Model):
@@ -173,10 +139,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         try:
             font = ImageFont.truetype('arial.ttf', AVATAR_FONT_SIZE)
         except IOError:
-            try:
-                font = ImageFont.load_default(size=AVATAR_FONT_SIZE)
-            except TypeError:
-                font = ImageFont.load_default()
+            font = ImageFont.load_default(size=AVATAR_FONT_SIZE)
 
         bbox = draw.textbbox((0, 0), letter, font=font)
         text_width = bbox[2] - bbox[0]

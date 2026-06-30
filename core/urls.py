@@ -15,25 +15,27 @@ projects_urls = [
         name='project_create',
     ),
     path(
-        '<int:pk>/', views.ProjectDetailView.as_view(), name='project_detail'
+        '<int:project_id>/',
+        views.ProjectDetailView.as_view(),
+        name='project_detail',
     ),
     path(
-        '<int:pk>/edit/',
+        '<int:project_id>/edit/',
         views.ProjectUpdateView.as_view(),
         name='project_edit',
     ),
     path(
-        '<int:pk>/toggle-favorite/',
+        '<int:project_id>/toggle-favorite/',
         views.ToggleFavoriteView.as_view(),
-        name='toggle_favorite',
+        name='toggle_favorit e',
     ),
     path(
-        '<int:pk>/toggle-participate/',
+        '<int:project_id>/toggle-participate/',
         views.ToggleParticipateView.as_view(),
         name='toggle_participate',
     ),
     path(
-        '<int:pk>/complete/',
+        '<int:project_id>/complete/',
         views.CompleteProjectView.as_view(),
         name='project_complete',
     ),
@@ -41,7 +43,7 @@ projects_urls = [
 
 users_urls = [
     path('list/', views.UserListView.as_view(), name='user_list'),
-    path('<int:pk>/', views.UserDetailView.as_view(), name='user_detail'),
+    path('<int:user_id>/', views.UserDetailView.as_view(), name='user_detail'),
     path(
         'edit-profile/', views.ProfileEditView.as_view(), name='profile_edit'
     ),
